@@ -41,6 +41,7 @@ p { max-width: 66ch; text-wrap: pretty }
 section { padding-block: clamp(48px, 7vw, 88px) }
 .say { background: #ff9147; color: #17133a; padding-block: 40px } .say h2 { color: #17133a; margin-bottom: 20px }
 .say dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px } .say dt { font-weight: 700; font-size: 20px; font-stretch: 92%; line-height: 1.25 } .say dd { margin: 4px 0 0 }
+.film { padding-block: 0 clamp(44px, 6vw, 76px) } .film .in { display: grid; gap: 18px } .film video { width: 100%; height: auto; display: block; background: #17133a; box-shadow: 0 0 0 1px #3d3788 } .film p { color: #bfc3d6; font-size: 16px } .first + .film { padding-top: clamp(40px, 5vw, 64px) }
 .show { display: grid; gap: clamp(52px, 7vw, 92px) } .show article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 44px; align-items: center } .show article:nth-child(even) > div { order: 2 } .show article:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) }
 .show h2 { font-size: clamp(27px, 2.8vw, 35px); margin-bottom: 14px } .show p { color: #d0d4e4 } .show img { border-radius: 8px; box-shadow: 0 0 0 1px #3d3788 }
 
@@ -66,7 +67,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
 <div class="first">
   <header class="in bar">
     <b><img src="icon.svg" alt="" width="46" height="46"><span>SC Companion<small>by The Tuesday Compact</small></span></b>
-    <nav><a href="#does">What it does</a> &nbsp; <a href="#install">Install</a> &nbsp; <a href="#data">Your data</a> &nbsp; <a href="#questions">Questions</a></nav>
+    <nav><a href="#does">What it does</a> &nbsp; <a href="#install">Install</a> &nbsp; <a href="handbook.html">Handbook</a> &nbsp; <a href="#data">Your data</a> &nbsp; <a href="#questions">Questions</a></nav>
   </header>
   <main class="in hero">
     <div>
@@ -78,6 +79,12 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
     <img src="img/live.webp" width="1600" height="900" alt="The Live screen: a ship inside its shield bubble, with speed, hull, fuel and shield strength around it. Asked about the shields, the companion answers with how strong they are.">
   </main>
 </div>
+
+<section class="film" id="film"><div class="in">
+  <h2>See it at work</h2>
+  <video controls preload="none" playsinline poster="img/film.webp" width="1920" height="1080" aria-describedby="filmnote"><source src="sc-companion.mp4" type="video/mp4">Your browser can’t play this. <a href="sc-companion.mp4">Download the video</a>.</video>
+  <p id="filmnote">Two minutes, with captions. Filmed in the app’s practice mode, with drawings in place of the game. Its replies to orders are the app’s own words.</p>
+</div></section>
 
 <div class="say"><div class="in">
   <h2>Just say it</h2>
@@ -119,6 +126,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
     <li><h3>Press the big orange button</h3><p>The first time it starts, it welcomes you out loud. <strong>Set everything up</strong> gets its hearing, its voices and the key presses (about 1 GB, once), and tells you when it is ready. For real conversation, add <a href="https://ollama.com">Ollama</a>, a free program that runs the AI on your own PC.</p></li>
   </ol>
   <aside class="note">
+    <h3>The handbook</h3><p>What to say, how to set it up, and what to do when it doesn’t listen. <a href="handbook.html">Read it here</a>, or <a href="handbook.pdf">get the PDF</a> to print. The last page is a card for your desk.</p>
     <h3>Updates</h3><p>The app tells you when a new version is out. It downloads only when you press <strong>Get it</strong>.</p>
     <h3 id="newsHead" hidden>What’s new</h3><p id="news" hidden style="white-space:pre-line"></p>
     <h3>Check the file</h3><p>To be sure you have the real file, open PowerShell in your Downloads folder and run this. The result should match the code below.</p>

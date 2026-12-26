@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC Companion: the handbook</title>
+<meta name="description" content="How to set up SC Companion, what to say to it, and what to do when it doesn't listen.">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+* { box-sizing: border-box; min-width: 0; margin: 0 }
+html { scroll-behavior: smooth; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { background: #d3d7e6; color: #1d1a40; font: 15.2px/1.46 Archivo, 'Segoe UI', sans-serif }
+a { color: #3d3788; text-underline-offset: 2px } :focus-visible { outline: 3px solid #5048b4; outline-offset: 3px }
+.sheet { position: relative; width: 816px; max-width: 100%; min-height: 1056px; margin: 24px auto; background: #fbfaff; padding: 50px 64px 70px }
+h1, h2, h3 { color: #17133a; font-stretch: 88%; line-height: 1.1; text-wrap: balance }
+h2 { font-size: 35px; font-weight: 700; margin-bottom: 11px } h3 { font-size: 18.5px; font-weight: 700; line-height: 1.25; margin: 20px 0 6px }
+p + p { margin-top: 10px } .lead { font-size: 17px; line-height: 1.42; color: #37325f; max-width: 64ch; margin-bottom: 17px }
+.no { position: absolute; left: 64px; right: 64px; bottom: 28px; display: flex; justify-content: space-between; font-size: 13px; color: #5c5785 }
+.cover { background: #17133a url(img/book-cover.webp) no-repeat center bottom / cover; color: #fff; display: flex; flex-direction: column }
+.cover h1 { color: #fff; font-size: 76px; font-weight: 740; line-height: .98; margin-top: 64px } .cover p { font-size: 22px; line-height: 1.4; max-width: 27ch; color: #dfe2f4; margin-top: 20px }
+.cover b.who { display: flex; align-items: center; gap: 13px; font-size: 19px; font-stretch: 92% } .cover small { margin-top: auto; font-size: 14px; line-height: 1.45; color: #dfe2f4; max-width: 66ch }
+ol.steps { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 16px } ol.steps li { counter-increment: n; display: grid; grid-template-columns: 42px 1fr; column-gap: 18px }
+ol.steps li::before { content: counter(n); grid-row: span 3; width: 42px; height: 42px; background: #17133a; color: #ffb27a; font-weight: 750; font-size: 21px; line-height: 42px; text-align: center }
+ol.steps h3 { margin: 0 0 3px } ol.steps li > * { grid-column: 2 }
+table { width: 100%; border-collapse: collapse; margin-bottom: 6px } th { text-align: left; font-size: 14px; font-weight: 600; color: #5c5785; padding: 0 0 5px } td { padding: 5.5px 0; border-top: 1px solid #cfcbe6; vertical-align: top; line-height: 1.42 } td:first-child, th:first-child { width: 47%; padding-right: 24px }
+q { font-weight: 640; color: #17133a; quotes: '“' '”' } td q { display: inline } 
+.tip { background: #ffe6d1; padding: 18px 22px; margin: 24px 0 } .tip b { color: #17133a } .tip p { max-width: none }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px } figure { margin: 15px 0 } figure img { display: block; width: 100%; height: auto; object-fit: cover } figure.h2 img { aspect-ratio: 1600/630; object-position: top } figure.h1 img { aspect-ratio: 1600/450 } figcaption { font-size: 14px; color: #4b4676; margin-top: 7px }
+ul.plain { padding: 0; list-style: none; display: grid; gap: 9px } ul.plain li { padding-left: 20px; position: relative } ul.plain li::before { content: ''; position: absolute; left: 0; top: .52em; width: 9px; height: 9px; background: #ff9147 }
+.toc { display: grid; gap: 0; padding: 0; list-style: none; margin-top: 20px } .toc a { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #cfcbe6; text-decoration: none; font-weight: 580; color: #17133a } .toc a:hover { color: #5048b4 }
+.card h2 { font-size: 42px } .card > p { font-size: 18px; margin-bottom: 12px } .card h3 { font-size: 15px; font-weight: 600; color: #5c5785; margin: 15px 0 1px; border-top: 1px solid #cfcbe6; padding-top: 7px } .card .two { column-gap: 40px } .card .two p { font-size: 16.6px; line-height: 1.5 }
+kbd { font: 600 14px Archivo; background: #e5e2f5; padding: 2px 8px }
+@media screen and (max-width: 700px) { .sheet { min-height: 0; padding: 34px 20px 66px; margin: 0 0 12px } .no { left: 20px; right: 20px; bottom: 22px } .two { grid-template-columns: 1fr } .cover { min-height: 88vh } .cover h1 { font-size: 54px } h2 { font-size: 31px } }
+@page { size: 8.5in 11in; margin: 0 } @media print { body { background: none } .sheet { margin: 0; height: 11in; min-height: 0; break-after: page; overflow: hidden } .sheet:last-of-type { break-after: auto } a { text-decoration: none } }
+</style>
+</head>
+<body>
+
+<section class="sheet cover">
+  <b class="who"><img src="icon.svg" alt="" width="46" height="46">SC Companion</b>
+  <h1>The<br>handbook</h1>
+  <p>Setting it up, what to say, and what to do when it doesn’t listen.</p>
+  <small>For version 1.25. A free, unofficial fan project by Ash Raven Studio. Not endorsed by, supported by or affiliated with Cloud Imperium Games or Roberts Space Industries. Star Citizen is their trademark.</small>
+</section>
+
+<section class="sheet">
+  <h2>What you’ve got</h2>
+  <p class="lead">SC Companion is a crewmate for Star Citizen that you talk to. It sees your ship’s readings, answers your questions, presses the keys you ask for, and reads signs and contracts out loud.</p>
+  <div class="tip"><p><b>In a hurry?</b> Install it, press the big orange button, turn on Game Telemetry in the game, and say <q>how are my shields</q>. The rest of this book can wait.</p></div>
+  <ul class="toc">
+    <li><a href="#setup"><span>Set it up</span><span>3</span></a></li>
+    <li><a href="#game"><span>Connect it to the game</span><span>4</span></a></li>
+    <li><a href="#talk"><span>How to talk to it</span><span>5</span></a></li>
+    <li><a href="#first"><span>Your first ten minutes</span><span>6</span></a></li>
+    <li><a href="#ship"><span>What to say in the ship</span><span>7</span></a></li>
+    <li><a href="#fly"><span>Getting there, and doing several things at once</span><span>8</span></a></li>
+    <li><a href="#foot"><span>On foot: reading and clicking</span><span>9</span></a></li>
+    <li><a href="#work"><span>Contracts, mining, hauling and trade</span><span>10</span></a></li>
+    <li><a href="#ask"><span>Ask it anything, and change the app by voice</span><span>11</span></a></li>
+    <li><a href="#screens"><span>Second monitor, tablet and looks</span><span>12</span></a></li>
+    <li><a href="#yours"><span>Make it yours</span><span>13</span></a></li>
+    <li><a href="#light"><span>Conversation, speed and your org</span><span>14</span></a></li>
+    <li><a href="#help"><span>When something goes wrong</span><span>15</span></a></li>
+    <li><a href="#data"><span>Your data, and what it never does</span><span>16</span></a></li>
+    <li><a href="#card"><span>The one-page card</span><span>17</span></a></li>
+  </ul>
+  <div class="no"><span>SC Companion handbook</span><span>2</span></div>
+</section>
+
+<section class="sheet" id="setup">
+  <h2>Set it up</h2>
+  <p class="lead">You need Windows 10 or 11 and a microphone. Allow about ten minutes, most of it downloading.</p>
+  <ol class="steps">
+    <li><h3>Download the installer</h3><p>Go to <a href="https://github.com/AshRavenStudio/sc-companion-downloads/releases/latest">github.com/AshRavenStudio/sc-companion-downloads/releases</a> and click the file that starts with <b>SC-Companion-Setup</b> and ends with <b>.exe</b>. Leave the other files alone; the app uses those for updates.</p></li>
+    <li><h3>Open it, and get past the warning</h3><p>Windows may show a blue box that says it protected your PC. That’s because the app isn’t signed, which costs money every year. Click <b>More info</b>, then <b>Run anyway</b>. Only do that for a file from the page above.</p></li>
+    <li><h3>Start it</h3><p>Open <b>SC Companion</b> from the Start menu. It welcomes you out loud.</p></li>
+    <li><h3>Press the big orange button</h3><p><b>Set everything up</b> fetches three things, about 1 GB, just once: its hearing, its voices, and AutoHotkey, a free tool that presses keys for it. It tells you when it’s ready.</p></li>
+    <li><h3>Choose how to talk to it</h3><p>Press <kbd>1</kbd> to say its name first, <kbd>2</kbd> to just talk, or <kbd>3</kbd> to hold a key while you speak. You can change this later.</p></li>
+  </ol>
+  <div class="tip"><p><b>Try it without the game.</b> The Start menu also has <b>SC Companion (practice)</b>. It flies a pretend ship through a jump, a fight, a landing and worse, so you can test your microphone and learn the orders first.</p></div>
+  <h3>Updates</h3>
+  <p>The app tells you when a new version is out. It downloads only when you press <b>Get it</b>.</p>
+  <div class="no"><span>SC Companion handbook</span><span>3</span></div>
+</section>
+
+<section class="sheet" id="game">
+  <h2>Connect it to the game</h2>
+  <p class="lead">Star Citizen 5.0 and later can share your ship’s readings with apps on your own PC. It’s off until you turn it on, and you only do this once.</p>
+  <ol class="steps">
+    <li><h3>Turn on telemetry</h3><p>In Star Citizen, open <b>Options</b>, then <b>Comms, FOIP, VR &amp; Head Tracking</b>, and scroll to the very end. Set <b>Game Telemetry</b> to Yes, and <b>Game Telemetry Actions</b> to Yes.</p></li>
+    <li><h3>Leave both running</h3><p>The app finds the game by itself. When the dot at the top says <b>Live</b>, you’re connected. If it can’t find the passphrase, click <b>Game Telemetry Passphrase</b> in the game to copy it, and paste it where the app asks.</p></li>
+    <li><h3>Use Borderless</h3><p>In the game’s graphics options, set the window mode to <b>Borderless</b>. The app needs that to read signs, contracts and the star map for you.</p></li>
+  </ol>
+  <h3>Your keys</h3>
+  <p>Many orders go straight to the game and need no key. For the rest, the app presses the key you have set. If an order has no key at all, the app finds a free one and adds it to the game’s keybinds once you close the game. Your own keys stay as they are.</p>
+  <h3>Is it working? Three quick checks</h3>
+  <table><tr><th>Say</th><th>You should get</th></tr>
+    <tr><td><q>where are we</q></td><td>The place you’re at. Its hearing, its voice and the connection all work.</td></tr>
+    <tr><td><q>lights on</q></td><td>In the pilot’s seat, the ship’s lights come on. It can work the controls.</td></tr>
+    <tr><td><q>what does that sign say</q></td><td>Facing a sign, on foot: it reads it to you. It can see the game’s picture.</td></tr></table>
+  <div class="no"><span>SC Companion handbook</span><span>4</span></div>
+</section>
+
+<section class="sheet" id="talk">
+  <h2>How to talk to it</h2>
+  <p class="lead">Use your normal voice and everyday words. You don’t have to learn the exact order: “gear down”, “lower the landing gear” and “deploy landing gear” all work.</p>
+  <table><tr><th>Way of listening</th><th>Best when</th></tr>
+    <tr><td><b>Say its name</b></td><td>You talk to friends while you play. It answers only when it hears its name.</td></tr>
+    <tr><td><b>Just talk</b></td><td>You play alone, with a headset. It answers whatever you say.</td></tr>
+    <tr><td><b>Always listening</b></td><td>You want orders without the name, and use the name for questions.</td></tr>
+    <tr><td><b>Talk key</b></td><td>You want full control. Hold <kbd>Control</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>, wait for the tone, and speak. You can pick another key.</td></tr></table>
+  <p>Change it under <b>Setup</b>, <b>Companion</b>, <b>When to listen</b>. The microphone button at the top right of Overview turns hands-free on and off.</p>
+  <h3>Two characters</h3>
+  <p>In your ship you talk to the ship’s AI. On foot, your personal AI takes over. Each has its own name, voice and personality, and you can change all of them.</p>
+  <h3>Words worth knowing</h3>
+  <table>
+    <tr><td><q>stop</q></td><td>It stops talking, and drops whatever it’s doing.</td></tr>
+    <tr><td><q>stop listening</q></td><td>It takes a break. <q>wake up</q> brings it back.</td></tr>
+    <tr><td><q>warn me about danger</q></td><td>It speaks up about missiles, failing shields, low fuel and low oxygen. Off until you ask.</td></tr>
+    <tr><td><q>be brief</q></td><td>Shorter answers. <q>talk more</q> does the opposite.</td></tr></table>
+  <h3>When it hears you wrong</h3>
+  <p>Say <q>I said launch heavy</q> right after, with the words you really used, and it learns the difference. On the Companion page, <b>Practice</b> teaches it how you say the common orders. Nothing you say there does anything in the game.</p>
+  <div class="no"><span>SC Companion handbook</span><span>5</span></div>
+</section>
+
+<section class="sheet" id="first">
+  <h2>Your first ten minutes</h2>
+  <p class="lead">Open the practice copy and try these. Then do the same in the game.</p>
+  <figure><img src="img/book-live.webp" width="1600" height="900" alt="The Overview page during take-off: the ship in the middle, her readings around her and six buttons below."><figcaption>Overview follows your flight by itself. The headline says what’s happening, and the numbers change to the ones that matter now.</figcaption></figure>
+  <ol class="steps">
+    <li><h3>Ask about your ship</h3><p><q>how are my shields</q>, <q>how much fuel do we have</q>, <q>how long until we arrive</q></p></li>
+    <li><h3>Give an order</h3><p><q>gear down</q>, <q>lights off</q>, <q>all power to shields</q></p></li>
+    <li><h3>Open the wheel</h3><p>Click <b>Wheel</b>, bottom right. It holds every control in two rings, and each one shows the words that do the same thing.</p></li>
+    <li><h3>Change the look</h3><p><q>use the Drake look</q>, <q>light mode</q>, <q>match my ship</q></p></li>
+    <li><h3>Watch things go wrong</h3><p>Leave practice running for about two minutes. It gets hurt, knocked out, shot down, and worse. It’s worth the wait.</p></li>
+  </ol>
+  <div class="no"><span>SC Companion handbook</span><span>6</span></div>
+</section>
+
+<section class="sheet" id="ship">
+  <h2>What to say in the ship</h2>
+  <p class="lead">These are examples, and other wordings work too. The full list is on the Companion page, under <b>Command guide</b>.</p>
+  <table><tr><th>Ask</th><th>You hear</th></tr>
+    <tr><td><q>how are my shields</q></td><td>How strong they are, and the weakest side</td></tr>
+    <tr><td><q>how’s my fuel</q></td><td>Hydrogen and quantum fuel</td></tr>
+    <tr><td><q>where were we hit</q></td><td>Its best guess at the damaged side</td></tr>
+    <tr><td><q>any warnings</q></td><td>Which warning lights are on</td></tr></table>
+  <h3>Flying</h3>
+  <table>
+    <tr><td><q>flight ready</q></td><td>Wakes the ship up</td></tr>
+    <tr><td><q>launch light</q>, <q>launch medium</q>, <q>launch heavy</q></td><td>Climbs for 3, 6 or 10 seconds, then raises the gear</td></tr>
+    <tr><td><q>gear down</q>, <q>gear up</q></td><td>Landing gear</td></tr>
+    <tr><td><q>request landing</q></td><td>Calls the station</td></tr>
+    <tr><td><q>open the doors</q>, <q>lock the doors</q></td><td>The ship’s doors</td></tr>
+    <tr><td><q>exit seat</q></td><td>Gets you out of the chair</td></tr></table>
+  <h3>Fighting</h3>
+  <table>
+    <tr><td><q>nearest enemy</q>, <q>next enemy</q></td><td>Picks a target</td></tr>
+    <tr><td><q>launch missile</q>, <q>launch flares</q></td><td>Missiles and decoys</td></tr>
+    <tr><td><q>front shields</q>, <q>balance shields</q></td><td>Moves cover to the nose, or evens it out</td></tr></table>
+  <h3>Power</h3>
+  <table>
+    <tr><td><q>all power to weapons</q></td><td>Fills the weapons and shares what’s left</td></tr>
+    <tr><td><q>weapons max, shields four, engines low</q></td><td>Sets all three in one go</td></tr>
+    <tr><td><q>attack power</q>, <q>defend power</q>, <q>run power</q></td><td>Ready-made splits. Make your own on the Power screen.</td></tr></table>
+  <div class="no"><span>SC Companion handbook</span><span>7</span></div>
+</section>
+
+<section class="sheet" id="fly">
+  <h2>Getting there</h2>
+  <p class="lead">It can work the star map for you: it opens the map, searches, picks the place, presses Route and closes the map again.</p>
+  <figure class="h2"><img src="img/book-map.webp" width="1600" height="900" alt="A drawn star map with a route from Crusader to Hurston, and the mouse on the Route button."><figcaption>A drawing of what happens on the star map. Take your hands off the mouse for the few seconds it needs.</figcaption></figure>
+  <table>
+    <tr><td><q>plot a course to Lorville</q></td><td>Sets the route</td></tr>
+    <tr><td><q>find Orison on the map</q></td><td>Picks the place and leaves the map open</td></tr>
+    <tr><td><q>plot a course to my mission</q></td><td>Goes to the place in your accepted contract. If there are more, say <q>plot a course to my second objective</q>.</td></tr>
+    <tr><td><q>engage quantum drive</q></td><td>Makes the jump</td></tr></table>
+  <h2 style="margin-top:32px">Several things at once</h2>
+  <table>
+    <tr><td><q>prepare to take off</q></td><td>Engines, shields and lights on, and calls the station</td></tr>
+    <tr><td><q>prepare to land</q></td><td>Calls the station, gear down, lights on</td></tr>
+    <tr><td><q>battle stations</q></td><td>Shields and weapons on, combat speed, gear up, guns</td></tr>
+    <tr><td><q>get us out of here</q></td><td>Decoys, all power to the engines, travel mode. Travel mode has no shields.</td></tr>
+    <tr><td><q>go dark</q>, <q>stop hiding</q></td><td>Lights, weapons and shields off, and back on</td></tr></table>
+  <p>It leaves alone what’s already on, and tells you what it did.</p>
+  <div class="no"><span>SC Companion handbook</span><span>8</span></div>
+</section>
+
+<section class="sheet" id="foot">
+  <h2>On foot: reading and clicking</h2>
+  <p class="lead">Can’t read it, can’t see it, or can’t be bothered? Ask. It reads the middle of your screen, where you’re looking.</p>
+  <figure class="h1"><img src="img/book-sign.webp" width="1600" height="640" alt="A drawn sign on a bay door: Bay 8. Visitors are welcome. Please wipe your boots, the captain just cleaned."></figure>
+  <table><tr><th>Reading</th><th></th></tr>
+    <tr><td><q>what does that sign say</q></td><td>Reads the sign in front of you</td></tr>
+    <tr><td><q>read the top right</q></td><td>Reads that part of the screen</td></tr>
+    <tr><td><q>read my mission</q></td><td>Reads the objective in the corner</td></tr>
+    <tr><td><q>read my contract</q></td><td>Reads the contract that’s open in your mobiGlas, all of it, and scrolls down for you</td></tr></table>
+  <table style="margin-top:18px"><tr><th>Clicking</th><th></th></tr>
+    <tr><td><q>click accept offer</q></td><td>Finds those words on the screen and clicks them</td></tr>
+    <tr><td><q>scroll down</q></td><td>Turns the mouse wheel</td></tr>
+    <tr><td><q>mouse left a little</q>, then <q>click</q></td><td>For things without words on them</td></tr></table>
+  <table style="margin-top:18px"><tr><th>Moving and doing</th><th></th></tr>
+    <tr><td><q>open the door</q>, <q>use that</q></td><td>Presses the key for what you’re looking at</td></tr>
+    <tr><td><q>keep walking</q></td><td>Walks until you say <q>stop</q></td></tr>
+    <tr><td><q>open mobiglas</q>, <q>open inventory</q></td><td>Opens them, and closes them too</td></tr>
+    <tr><td><q>wave</q>, <q>dance</q></td><td>Emotes</td></tr></table>
+  <div class="no"><span>SC Companion handbook</span><span>9</span></div>
+</section>
+
+<section class="sheet" id="work">
+  <h2>Contracts, mining, hauling and trade</h2>
+  <p class="lead">These have pages of their own under <b>Work</b>, and you can ask for all of it out loud.</p>
+  <h3>Contracts</h3>
+  <table>
+    <tr><td><q>what contracts do I have</q></td><td>Your contracts, with the next step of each</td></tr>
+    <tr><td><q>can I shoot here</q></td><td>Whether you’re in an armistice zone</td></tr>
+    <tr><td><q>session recap</q></td><td>What you’ve finished since you started</td></tr></table>
+  <h3>Mining</h3>
+  <table>
+    <tr><td><q>what’s this rock</q></td><td>Reads the scan and says what’s in it, and whether your laser can break it</td></tr>
+    <tr><td><q>mass 5200, resistance 30</q></td><td>The same, when you’d rather tell it the numbers</td></tr>
+    <tr><td><q>where can I find gold</q></td><td>The best places for it</td></tr></table>
+  <p>Set your ship’s lasers once, on the Mining page.</p>
+  <h3>Hauling</h3>
+  <table>
+    <tr><td><q>start a haul</q></td><td>Starts the clock, and notes every change in your money</td></tr>
+    <tr><td><q>log 12 SCU of tin</q></td><td>Adds cargo. The game doesn’t tell apps what’s in your hold, so you do.</td></tr>
+    <tr><td><q>how’s the haul going</q>, <q>finish the haul</q></td><td>Your profit, and what it came to an hour</td></tr></table>
+  <h3>Trade and prices</h3>
+  <table>
+    <tr><td><q>what should I haul from here</q></td><td>What to buy, where to sell it, and what you’d make</td></tr>
+    <tr><td><q>where do I sell tin</q></td><td>The best prices players have reported</td></tr>
+    <tr><td><q>where should I refine this</q></td><td>Which refinery leaves you with the most</td></tr></table>
+  <p>Press <b>Get prices</b> on the Prices page first. Prices are reported by players and can be old, so check before you spend everything.</p>
+  <div class="no"><span>SC Companion handbook</span><span>10</span></div>
+</section>
+
+<section class="sheet" id="ask">
+  <h2>Ask it anything</h2>
+  <p class="lead">It looks in the Star Citizen Wiki first and Wikipedia second, and reads you the answer. No AI model is needed for any of these.</p>
+  <table>
+    <tr><td><q>look up the Constellation</q></td><td>From the Star Citizen Wiki</td></tr>
+    <tr><td><q>tell me about President Nixon</q></td><td>From Wikipedia. Say <q>tell me more</q> to go on.</td></tr>
+    <tr><td><q>who are the Vanduul</q></td><td>Lore. Press <b>Get the lore</b> on the Lore page first.</td></tr>
+    <tr><td><q>what’s the weather in Dallas</q></td><td>A report from Earth</td></tr>
+    <tr><td><q>what did we do last time</q></td><td>Your last flights, from its diary</td></tr></table>
+  <h2 style="margin-top:34px">Change the app by voice</h2>
+  <table>
+    <tr><td><q>open the trade page</q>, <q>switch to overview</q></td><td>Goes to a page</td></tr>
+    <tr><td><q>enter combat mode</q></td><td>Lays out the app for a fight. Also mining, hauling, salvage, medical and standard.</td></tr>
+    <tr><td><q>show shields on screen two</q></td><td>Changes one of the Screens</td></tr>
+    <tr><td><q>make the text bigger</q></td><td>And <q>make the text smaller</q></td></tr>
+    <tr><td><q>high contrast on</q></td><td>White on black, with clear edges</td></tr>
+    <tr><td><q>stop the animations</q></td><td>Keeps everything still</td></tr>
+    <tr><td><q>read this page to me</q></td><td>Reads out the page that’s open</td></tr>
+    <tr><td><q>change camera one</q></td><td>Goes to a camera angle you saved. <q>set camera one</q> saves the one you have now.</td></tr></table>
+  <figure><img src="img/book-screens.webp" width="1600" height="400" alt="Two of the cockpit screens: shields and weapons."></figure>
+  <div class="no"><span>SC Companion handbook</span><span>11</span></div>
+</section>
+
+<section class="sheet" id="screens">
+  <h2>Second monitor, tablet and looks</h2>
+  <p class="lead">Touching the app leaves the game in control, so you can tap a button and keep flying.</p>
+  <h3>A second monitor</h3>
+  <p>Drag the app there and press the full screen button at the top right. To have more on it, open <b>Live</b>, then <b>Screens</b>. The window button in the corner of a screen gives it a window of its own. Drag one to the other monitor and press its grid button, and all of them fill that monitor. They come back where you left them.</p>
+  <h3>A tablet</h3>
+  <p>Any tablet with a web browser works, on the same home network. Nothing is installed on it.</p>
+  <ol class="steps" style="margin-top:12px">
+    <li><p style="padding-top:8px">On the PC, open <b>Display</b> (the sliders at the top right), then <b>Use a tablet</b>.</p></li>
+    <li><p style="padding-top:8px">Scan the code with the tablet, or type the address into its browser.</p></li>
+    <li><p style="padding-top:8px">The tablet remembers it. You still talk to the PC’s microphone.</p></li></ol>
+  <h3>Looks</h3>
+  <p>There are sixteen, one for each big ship maker and one of our own, and each comes in light and dark. By itself the app wears the look of the maker of the ship you’re in. Pick one under <b>Display</b>, <b>Looks</b>, or just ask for it.</p>
+  <figure><img src="img/book-looks.webp" width="1608" height="687" alt="Twelve of the looks, light and dark."></figure>
+  <div class="no"><span>SC Companion handbook</span><span>12</span></div>
+</section>
+
+<section class="sheet" id="yours">
+  <h2>Make it yours</h2>
+  <p class="lead">Everything here is under <b>Setup</b>, <b>Companion</b>, and most of it works by just saying it.</p>
+  <h3>Its voice and character</h3>
+  <p>Open the card <b>Ship AI</b> or <b>Personal AI</b> to change its name, personality and voice. Try <b>Heard through</b> for cockpit speakers, an earpiece or a radio. If it gets cheeky, say <q>be nicer</q>.</p>
+  <h3>Teach it an answer</h3>
+  <table>
+    <tr><td><q>when I say gear down, say yes, my captain</q></td><td>It says that from now on. Teach it more than one, and it picks.</td></tr>
+    <tr><td><q>when I say camera, press F four and say as you wish</q></td><td>An order of your own, with a key</td></tr>
+    <tr><td><q>whenever I give you an order, say it will be done</q></td><td>One answer for every order</td></tr>
+    <tr><td><q>what have I taught you</q></td><td>Lists it all. <q>forget gear down</q> removes one.</td></tr></table>
+  <p>If you’d rather type, use the card <b>Teach it what to say and do</b>. For several steps in a row, use <b>My commands</b>.</p>
+  <h3>Teach it about moments</h3>
+  <table>
+    <tr><td><q>when I die, say I hope you kept up the insurance</q></td><td>It says that when it happens, without being asked. Other moments work too, such as crashing, sitting down or reaching a place.</td></tr>
+    <tr><td><q>how did I die</q></td><td>What the readings tell about it</td></tr></table>
+  <h3>Teach it about you</h3>
+  <p><q>my name is Tansy</q>, <q>remember that I mostly fly cargo</q>, <q>from now on call me Captain</q>. It keeps these on your PC, and <q>forget that</q> takes the last one back.</p>
+  <figure class="h1"><img src="img/book-dead.webp" width="1600" height="640" alt="The headstone of Player One, with a helmet beside it, under the words Dead. For now."></figure>
+  <div class="no"><span>SC Companion handbook</span><span>13</span></div>
+</section>
+
+<section class="sheet" id="light">
+  <h2>Conversation, if you want it</h2>
+  <p class="lead">Orders, readings, prices, lore and look-ups work without an AI model. You only need one for free conversation and for jokes it makes up.</p>
+  <ol class="steps">
+    <li><h3>Install Ollama</h3><p>It’s a free program that runs AI on your own PC. Get it from <a href="https://ollama.com">ollama.com</a>.</p></li>
+    <li><h3>Pick a model</h3><p>In the app, open <b>Setup</b>, <b>Companion</b>, press <b>Check again</b>, and choose one. Start with the light one, <b>qwen3:1.7b</b>. It uses the least graphics memory, and frees it again two minutes after a question.</p></li></ol>
+  <h3>If the game feels slower</h3>
+  <ul class="plain">
+    <li>Say <q>use the light model</q>, or choose <b>None</b>. Orders still work.</li>
+    <li>Say <q>save power</q>. The ship is then drawn less often.</li>
+    <li>Say <q>why is it lagging</q>. The Performance page shows what’s holding the game back. It needs <b>Game Telemetry Debug Info</b> set to Yes in the game.</li></ul>
+  <h2 style="margin-top:36px">Playing with an org</h2>
+  <p class="lead" style="margin-bottom:12px">The Org page brings a group together. One person runs its server and sends everyone else an invite. Try <b>Open the pretend org</b> to look around first.</p>
+  <table>
+    <tr><td><q>rally at Bloom</q></td><td>Tells everyone where to meet</td></tr>
+    <tr><td><q>call for medical at Daymar</q></td><td>Asks for help. Backup, a tow, fuel and company work too.</td></tr>
+    <tr><td><q>I’m on my way</q></td><td>Answers a call or a rally</td></tr>
+    <tr><td><q>who’s online</q>, <q>what’s the next op</q></td><td>Who’s there, and what’s planned</td></tr></table>
+  <p>The org sees only what you say, tap or type to it. Nothing from your game is sent.</p>
+  <div class="no"><span>SC Companion handbook</span><span>14</span></div>
+</section>
+
+<section class="sheet" id="help">
+  <h2>When something goes wrong</h2>
+  <table><tr><th>What happens</th><th>What to try</th></tr>
+    <tr><td><b>It doesn’t hear me</b></td><td>Look at the top right of Overview. It should say Listening. If it doesn’t, press the microphone button there. Then check <b>Microphone</b> on the Companion page.</td></tr>
+    <tr><td><b>It hears me but does nothing in the game</b></td><td>Click once in the game, so it’s in front. Check that you’re in the pilot’s seat. Then check that <b>Game Telemetry Actions</b> is on.</td></tr>
+    <tr><td><b>It says a control has no key</b></td><td>Close the game, and the app adds a free one. Start the game again.</td></tr>
+    <tr><td><b>It isn’t connected</b></td><td>The game must be running, version 5.0 or later, with <b>Game Telemetry</b> set to Yes.</td></tr>
+    <tr><td><b>It can’t read my screen</b></td><td>Set the game to <b>Borderless</b>. Stand closer, look straight at the sign, and ask again.</td></tr>
+    <tr><td><b>It clicked the wrong thing on the map</b></td><td>Say <q>stop</q>. Leave the mouse alone while it works, and ask again.</td></tr>
+    <tr><td><b>It answers when I talk to friends</b></td><td>Choose <b>Say its name</b> under When to listen.</td></tr>
+    <tr><td><b>It has no fuel reading</b></td><td>The game leaves it out while the engines are off.</td></tr>
+    <tr><td><b>Height has disappeared</b></td><td>That’s right in space. With no ground below, there’s nothing to measure.</td></tr>
+    <tr><td><b>The tablet can’t open the page</b></td><td>Both must be on the same home network. Guest Wi-Fi usually keeps them apart. If Windows asks about the network, allow it for private networks.</td></tr>
+    <tr><td><b>I want to see the first start again</b></td><td>Open <b>Display</b>, then <b>Talk me through set-up</b>.</td></tr></table>
+  <h3>Tell us about it</h3>
+  <p>Say <q>flag that</q> as soon as something goes wrong, or press the flag at the top. Then say <q>save my report</q>. That puts a text file on your desktop with what was said and what went wrong. Your names, keys and passphrases are left out, and nothing is sent. Read it, then pass it on to whoever gave you the app.</p>
+  <div class="no"><span>SC Companion handbook</span><span>15</span></div>
+</section>
+
+<section class="sheet" id="data">
+  <h2>Your data</h2>
+  <p class="lead">What the game tells the app stays on your PC, and on your own tablet if you use one.</p>
+  <ul class="plain">
+    <li><b>Your voice</b> is understood on your PC. The sound isn’t recorded or sent.</li>
+    <li><b>Pictures of your screen</b> are looked at and thrown away. It looks when you ask it to, and while you mine or scan. Say <q>turn off screen reading</q> to stop all of it.</li>
+    <li><b>Its diary</b> of your flights and talks is a file on your PC. You can read it, delete it or turn it off on the Companion page.</li>
+    <li><b>Online</b> it gets prices, lore, news, weather, look-ups, voices and updates. When you ask it to look something up, only the words of your question are sent.</li></ul>
+  <h2 style="margin-top:38px">What it never does</h2>
+  <ul class="plain">
+    <li><b>It never acts by itself.</b> Every key press starts with an order from you. What happens in the game can make it talk, never act.</li>
+    <li><b>It never changes the game</b> or reads its memory. It uses the readings Star Citizen offers to apps, the game’s own log and settings files, and what’s on your screen.</li>
+    <li><b>It never costs anything.</b></li></ul>
+  <h3>Is it allowed?</h3>
+  <p>Star Citizen offers its telemetry for apps like this one, and the app keeps to the terms for it. There’s no ruling we know of on reading the screen, so whether to use that is up to you. The rules can change.</p>
+  <h3>Things it can’t know</h3>
+  <p>The game doesn’t tell apps about your target, your radar, your cargo or who shot you. The side a hit came from is a guess, and the app says so. It’s early software and gets things wrong, so check anything that matters.</p>
+  <h3>Removing it</h3>
+  <p>Uninstall it from Windows Settings like any other app. Your settings stay in <b>%APPDATA%\sc-companion</b>. Delete that folder too if you want everything gone.</p>
+  <h3>About the pictures in this book</h3>
+  <p>They show the app in practice mode. The ships, people and planets are our own artwork, not the game’s, and the sign and the star map are drawings.</p>
+  <div class="no"><span>SC Companion handbook</span><span>16</span></div>
+</section>
+
+<section class="sheet card" id="card">
+  <h2>The one-page card</h2>
+  <p>Print this one and keep it by your keyboard. Say <q>stop</q> to end anything.</p>
+  <div class="two">
+    <div>
+      <h3>Before you go</h3><p><q>prepare to take off</q><br><q>launch light</q> · <q>launch medium</q> · <q>launch heavy</q><br><q>plot a course to Lorville</q><br><q>plot a course to my mission</q></p>
+      <h3>On the way</h3><p><q>how much fuel do we have</q><br><q>how long until we arrive</q><br><q>where are we</q><br><q>engage quantum drive</q></p>
+      <h3>In a fight</h3><p><q>battle stations</q><br><q>nearest enemy</q> · <q>next enemy</q><br><q>all power to shields</q><br><q>launch flares</q> · <q>launch missile</q><br><q>how are my shields</q><br><q>get us out of here</q></p>
+      <h3>Landing</h3><p><q>prepare to land</q><br><q>gear down</q> · <q>gear up</q><br><q>exit seat</q></p>
+      <h3>Work</h3><p><q>what contracts do I have</q><br><q>what’s this rock</q><br><q>start a haul</q> · <q>finish the haul</q><br><q>where do I sell tin</q></p>
+    </div>
+    <div>
+      <h3>Reading</h3><p><q>what does that sign say</q><br><q>read my contract</q><br><q>read my mission</q><br><q>read this page to me</q></p>
+      <h3>Clicking</h3><p><q>click accept offer</q><br><q>scroll down</q><br><q>mouse left a little</q>, then <q>click</q></p>
+      <h3>On foot</h3><p><q>open the door</q> · <q>use that</q><br><q>keep walking</q><br><q>open mobiglas</q><br><q>wave</q></p>
+      <h3>The app</h3><p><q>switch to overview</q><br><q>enter combat mode</q><br><q>match my ship</q> · <q>light mode</q><br><q>make the text bigger</q></p>
+      <h3>The companion</h3><p><q>warn me about danger</q><br><q>stop listening</q> · <q>wake up</q><br><q>when I say hello, say good evening</q><br><q>flag that</q> · <q>save my report</q></p>
+      <h3>Talk key</h3><p>Control + Alt + Space, unless you changed it</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
