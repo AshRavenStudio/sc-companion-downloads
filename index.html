@@ -29,7 +29,7 @@ p { max-width: 66ch; text-wrap: pretty }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding-block: 18px }
 .bar b { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 20px; font-weight: 660; font-stretch: 92%; line-height: 1.15; color: #fff }
 .bar small { display: block; color: #ffb27a; font-size: 14px; font-weight: 450 }
-.bar a { color: #d9dce8; text-decoration: none; padding-block: 10px } .bar a:hover { color: #fff; text-decoration: underline }
+.bar a { color: #d9dce8; text-decoration: none; padding-block: 10px } .bar a:hover { color: #fff; text-decoration: underline } .bar small a { color: inherit; text-decoration: underline; padding-block: 6px }
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding-block: 44px 76px }
 .hero > div { display: grid; gap: 20px; justify-items: start }
 .hero p { font-size: 19px; color: #d9dce8 }
@@ -66,7 +66,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
 <body>
 <div class="first">
   <header class="in bar">
-    <b><img src="icon.svg" alt="" width="46" height="46"><span>SC Companion<small>by The Tuesday Compact</small></span></b>
+    <b><img src="icon.svg" alt="" width="46" height="46"><span>SC Companion<small>by <a href="https://ashravenstudio.github.io/tuesday-compact/">The Tuesday Compact</a></small></span></b>
     <nav><a href="#does">What it does</a> &nbsp; <a href="looks/">Looks</a> &nbsp; <a href="#install">Install</a> &nbsp; <a href="handbook.html">Handbook</a> &nbsp; <a href="#data">Your data</a> &nbsp; <a href="#questions">Questions</a></nav>
   </header>
   <main class="in hero">
@@ -162,10 +162,15 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
   <details><summary>Will it slow my game down?</summary><p>It runs beside the game, and speech uses the processor at low priority. The AI conversation is the heavy part. It is optional, and you can keep it off the graphics card.</p></details>
   <details><summary>Can I use it on a tablet?</summary><p>Yes, any tablet with a web browser on your home network. In the app, open <strong>Display</strong>, then <strong>Use a tablet</strong>, and scan the code or type the address. Nothing is installed on the tablet, and touching it leaves the game in control.</p></details>
   <details><summary>Is there a Linux version?</summary><p>Not yet. Key presses rely on a Windows program, so that part needs replacing first.</p></details>
-  <details><summary>Do I need to be in The Tuesday Compact?</summary><p>No. Everything but the Org tab works on your own. For that tab you need an invite from an org that runs a server for it.</p></details>
+  <details><summary>Do I need to be in The Tuesday Compact?</summary><p>No. Everything but the Org tab works on your own. For that tab you need an invite from an org that runs a server for it. If you’d like to join us, <a href="https://ashravenstudio.github.io/tuesday-compact/#join">you’re welcome</a>.</p></details>
   <details><summary>How do I remove it?</summary><p>Uninstall it from Windows Settings like any other app. Your settings stay in %APPDATA%\sc-companion. Delete that folder too if you want everything gone.</p></details>
   <details><summary>Something’s wrong. Who do I tell?</summary><p>Say “flag that”, or press the flag at the top. The app saves a report on your desktop, without your names, keys or passphrases, and sends it nowhere. Read it, then <a href="https://github.com/AshRavenStudio/sc-companion-downloads/issues">attach it on GitHub</a>. Anyone can read what you write there, so leave out your passphrase and anything private.</p></details>
 </div></section>
+
+<section class="show" id="org"><div class="in"><article>
+  <div><h2>Made by the people at Tuesday Station</h2><p>The Tuesday Compact is our Star Citizen org: traders, rescuers, builders and explorers. When somebody calls for help, we go. Come and see the station, hear the story, or join us.</p><p style="margin-top:20px"><a class="get" href="https://ashravenstudio.github.io/tuesday-compact/">Visit The Tuesday Compact</a></p></div>
+  <a href="https://ashravenstudio.github.io/tuesday-compact/" tabindex="-1" aria-hidden="true"><img src="img/station.webp" width="1400" height="788" loading="lazy" alt=""></a>
+</article></div></section>
 
 <footer><div class="in">
   <p>SC Companion is an unofficial fan project by Ash Raven Studio. It is not endorsed by, supported by or affiliated with Cloud Imperium Games or Roberts Space Industries. Star Citizen is their trademark.</p>
