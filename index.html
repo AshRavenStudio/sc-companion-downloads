@@ -44,6 +44,7 @@ section { padding-block: clamp(48px, 7vw, 88px) }
 .show { display: grid; gap: clamp(52px, 7vw, 92px) } .show article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 44px; align-items: center } .show article:nth-child(even) > div { order: 2 } .show article:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) }
 .show h2 { font-size: clamp(27px, 2.8vw, 35px); margin-bottom: 14px } .show p { color: #d0d4e4 } .show img { border-radius: 8px; box-shadow: 0 0 0 1px #3d3788 }
 
+.open { background: linear-gradient(90deg, #0e0c24 20%, #0e0c2480), url(img/crusader.webp) no-repeat right -160px top 40% / 640px, #0e0c24 } .open h2 { max-width: 16ch; margin-bottom: 34px } .open dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; max-width: 860px } .open dt { font-size: 23px; font-weight: 660; font-stretch: 92%; color: #ffb27a } .open dd { margin: 6px 0 0; color: #e6e8f4 }
 .put { background: #eceef6; color: #1a173c } .put h2, .put h3 { color: #17133a } .put a { color: #3d3788 }
 .put .in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px 72px; align-items: start } .put h2 { grid-column: 1 / -1 }
 .put ol { padding: 0; list-style: none; counter-reset: n; display: grid; gap: 24px } .put li { counter-increment: n; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px } .put li::before { content: counter(n); grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #453c9c; color: #fff; font-weight: 680 } .put li p { grid-column: 2 }
@@ -55,7 +56,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
 
 @media (max-width: 900px) {
   .hero, .show article, .show article:nth-child(even), .put .in, .two { grid-template-columns: minmax(0, 1fr); gap: 28px } .show article:nth-child(even) > div { order: 0 }
-  .hero { padding-block: 24px 52px } .hero img { width: 100% } .say dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar nav { display: none }
+  .hero { padding-block: 24px 52px } .hero img { width: 100% } .say dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } .open dl { grid-template-columns: minmax(0, 1fr) } .bar nav { display: none }
 }
 @media (max-width: 520px) { .say dl { grid-template-columns: minmax(0, 1fr); gap: 18px } .get { width: 100% } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
@@ -74,7 +75,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
       <a class="get" id="get" href="https://github.com/AshRavenStudio/sc-companion-downloads/releases/latest">Download for Windows<small id="which">Free, about 100 MB</small></a>
       <p class="fine">Windows 10 or 11, 64-bit. Live readings need Star Citizen 5.0 or later. Unofficial fan project, and always free.</p>
     </div>
-    <img src="img/live.webp" width="1600" height="1091" alt="The Live screen: a ship inside its shield bubble, with speed, hull, fuel and shield strength around it. Asked about the shields, the companion answers that they are at 94 percent.">
+    <img src="img/live.webp" width="1600" height="900" alt="The Live screen: a ship inside its shield bubble, with speed, hull, fuel and shield strength around it. Asked about the shields, the companion answers with how strong they are.">
   </main>
 </div>
 
@@ -91,9 +92,20 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
 </div></div>
 
 <section id="does"><div class="in show">
-  <article><div><h2>Cockpit screens for your second monitor</h2><p>Up to four screens for shields, weapons, power, flight, navigation, mining, cargo and more. Tap the buttons, or pop a screen out into a window of its own and put it anywhere. The game keeps the controls while you do.</p></div><img loading="lazy" src="img/screens.webp" width="1600" height="1091" alt="Four cockpit screens showing shields, weapons, power and flight."></article>
-  <article><div><h2>Your org, together</h2><p>Call a rally and see who is there, who is on the way and who needs a ride. Ask for a medic, a tow or fuel. Plan ops and sign up for a role. Your org’s leader runs its server, and sends you an invite to join.</p></div><img loading="lazy" src="img/rally.webp" width="1600" height="1091" alt="The Org screen: a map of Pyro with a rally point near Bloom, and a list of members with their answers."></article>
-  <article><div><h2>A journal that keeps itself</h2><p>Your contracts and their steps, what you finished this session, refinery orders that are ready, and every blueprint your game logs show. There is also a mining helper, a haul log, trade routes, prices and lore.</p></div><img loading="lazy" src="img/journal.webp" width="1600" height="1091" alt="The Journal screen: open contracts, a timeline of the session and a list of blueprints."></article>
+  <article><div><h2>Cockpit screens for your second monitor</h2><p>Up to four screens for shields, weapons, power, flight, navigation, mining, cargo and more. Tap the buttons, or pop a screen out into a window of its own and put it anywhere. The game keeps the controls while you do.</p></div><img loading="lazy" src="img/screens.webp" width="1600" height="1091" alt="Four cockpit screens showing navigation, the ship’s systems and flight."></article>
+  <article><div><h2>A layout for what you’re doing</h2><p>Combat, mining, hauling, salvage, medical or standard: one tap, or “enter combat mode”, puts up the readings and buttons for it. Move, hide or swap any of them, and each activity remembers how you like it.</p></div><img loading="lazy" src="img/mining.webp" width="1600" height="900" alt="The live screen in mining mode, with the mining laser and scanner first among the buttons."></article>
+  <article><div><h2>Your org, together</h2><p>Call a rally and see who is there, who is on the way and who needs a ride. Ask for a medic, a tow or fuel. Plan ops and sign up for a role. Your org’s leader runs its server, and sends you an invite to join.</p></div><img loading="lazy" src="img/rally.webp" width="1600" height="1091" alt="The Org screen: a map of Pyro with a rally point at Tuesday Station, and a list of members with their answers."></article>
+  <article><div><h2>A journal that keeps itself</h2><p>Your contracts and their steps, what you finished this session, refinery orders that are ready, and every blueprint your game logs show. There is also a mining helper, a haul log, trade routes, prices and lore.</p></div><img loading="lazy" src="img/journal.webp" width="1600" height="1091" alt="The Contracts page: open contracts, a timeline of the session and a list of blueprints."></article>
+</div></section>
+
+<section class="open" id="access"><div class="in">
+  <h2>Made to be heard, seen and used your way</h2>
+  <dl>
+    <div><dt>No reading needed</dt><dd>It reads signs, notes and contracts in the game out loud, and any page of the app too. Places have pictures.</dd></div>
+    <div><dt>No keys needed</dt><dd>Give your orders by voice, hands-free. It can also click, scroll, hold a key and plot a course for you.</dd></div>
+    <div><dt>Easier to see</dt><dd>Larger text, high contrast, and colors that don’t rely on telling red from green.</dd></div>
+    <div><dt>Calmer</dt><dd>One switch keeps everything still. It speaks when spoken to, unless you ask for warnings.</dd></div>
+  </dl>
 </div></section>
 
 <section class="put" id="install"><div class="in">
@@ -104,7 +116,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
     <li><h3>Look around without the game</h3><p>Open <strong>SC Companion (practice)</strong> from the Start menu. It flies a pretend ship, so you can try everything.</p></li>
     <li><h3>Turn on telemetry in Star Citizen</h3><p>Under <strong>Options</strong>, open <strong>Comms, FOIP, VR &amp; Head Tracking</strong> and scroll to the end. Set <strong>Game Telemetry</strong> and <strong>Game Telemetry Actions</strong> to Yes. You only do this once.</p></li>
     <li><h3>Keep the game and the app open</h3><p>There is no code to copy. The app finds the game’s telemetry passphrase in the game’s settings on your PC and connects by itself. If it can’t, it shows you where to paste it.</p></li>
-    <li><h3>Give it a voice</h3><p>On the <strong>Companion</strong> tab, press <strong>Download voice</strong> (about 600 MB, once). For real conversation, add <a href="https://ollama.com">Ollama</a>, a free program that runs the AI on your own PC.</p></li>
+    <li><h3>Press the big orange button</h3><p>The first time it starts, it welcomes you out loud. <strong>Set everything up</strong> gets its hearing, its voices and the key presses (about 1 GB, once), and tells you when it is ready. For real conversation, add <a href="https://ollama.com">Ollama</a>, a free program that runs the AI on your own PC.</p></li>
   </ol>
   <aside class="note">
     <h3>Updates</h3><p>The app tells you when a new version is out. It downloads only when you press <strong>Get it</strong>.</p>
@@ -124,7 +136,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
   </ul></div>
   <div class="out"><h2>What goes online</h2><ul>
     <li><strong>What you tell your org,</strong> if you join one: your name, status, calls, answers and sign-ups. Nothing from the game is included.</li>
-    <li><strong>Lookups.</strong> Prices come from UEX, and lore and news from the Star Citizen wiki and the game’s own site. When you ask it something else, it sends the words of your question to the Star Citizen wiki and Wikipedia.</li>
+    <li><strong>Lookups.</strong> Prices come from UEX, and lore and news from the Star Citizen wiki and the game’s own site. When you ask it something else, it sends the words of your question to the Star Citizen wiki and Wikipedia. For the weather it sends the name of the place to Open-Meteo or the US National Weather Service.</li>
     <li><strong>Downloads.</strong> Voices, AutoHotkey and new versions come from GitHub, and AI models from Ollama.</li>
   </ul></div>
 </div></section>
@@ -133,16 +145,16 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
   <h2>Questions</h2>
   <details><summary>Is it allowed?</summary><p>It uses the telemetry Star Citizen offers to apps on your own PC, reads the game’s log and settings files, and presses keys only when you ask. It doesn’t change the game or read its memory. It isn’t endorsed by Cloud Imperium Games, and the rules can change.</p></details>
   <details><summary>Will it slow my game down?</summary><p>It runs beside the game, and speech uses the processor at low priority. The AI conversation is the heavy part. It is optional, and you can keep it off the graphics card.</p></details>
-  <details><summary>Can I use it on a tablet?</summary><p>Not as an app on the tablet. You can make the tablet a second screen for your PC, with a program such as spacedesk, and drag the app onto it. Touching it there leaves the game in control and its sound on.</p></details>
+  <details><summary>Can I use it on a tablet?</summary><p>Yes, any tablet with a web browser on your home network. In the app, open <strong>Display</strong>, then <strong>Use a tablet</strong>, and scan the code or type the address. Nothing is installed on the tablet, and touching it leaves the game in control.</p></details>
   <details><summary>Is there a Linux version?</summary><p>Not yet. Key presses rely on a Windows program, so that part needs replacing first.</p></details>
   <details><summary>Do I need to be in The Tuesday Compact?</summary><p>No. Everything but the Org tab works on your own. For that tab you need an invite from an org that runs a server for it.</p></details>
   <details><summary>How do I remove it?</summary><p>Uninstall it from Windows Settings like any other app. Your settings stay in %APPDATA%\sc-companion. Delete that folder too if you want everything gone.</p></details>
-  <details><summary>Something’s wrong. Who do I tell?</summary><p><a href="https://github.com/AshRavenStudio/sc-companion-downloads/issues">Report it on GitHub</a>. Anyone can read what you write there, so leave out your passphrase and anything private.</p></details>
+  <details><summary>Something’s wrong. Who do I tell?</summary><p>Say “flag that”, or press the flag at the top. The app saves a report on your desktop, without your names, keys or passphrases, and sends it nowhere. Read it, then <a href="https://github.com/AshRavenStudio/sc-companion-downloads/issues">attach it on GitHub</a>. Anyone can read what you write there, so leave out your passphrase and anything private.</p></details>
 </div></section>
 
 <footer><div class="in">
   <p>SC Companion is an unofficial fan project by Ash Raven Studio. It is not endorsed by, supported by or affiliated with Cloud Imperium Games or Roberts Space Industries. Star Citizen is their trademark.</p>
-  <p>The pictures show practice data. The ships are our own drawings. <a href="https://github.com/AshRavenStudio/sc-companion-downloads/releases">All versions</a></p>
+  <p>The pictures show practice data. The ships, people and planets are our own artwork, not the game’s. <a href="https://github.com/AshRavenStudio/sc-companion-downloads/releases">All versions</a></p>
 </div></footer>
 <script>
 // Points the button straight at the newest installer. Without this, it opens the page that lists it.
