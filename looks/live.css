@@ -700,7 +700,8 @@ header span{color:var(--dim)}header b{color:var(--ink);font-weight:600;font-vari
 .desk button[aria-pressed=true] small{color:inherit}
 .desk span{color:var(--dim);padding-left:8px;white-space:nowrap;font-size:14px}
 @media(min-width:1000px){.desk #looks{flex-wrap:wrap}}
-@media(min-width:1500px){.desk{grid-template-columns:auto 1fr;}.desk #moments{grid-column:1/-1;grid-row:2}}
+@media(min-width:1800px){.desk{grid-template-columns:auto minmax(0,1fr);column-gap:26px}.desk #looks{grid-column:1/-1}}
+@media(min-width:1000px) and (pointer:fine){.desk button{min-height:34px;height:34px;padding:0 12px;font-size:14.5px}.desk .row a{padding:4px 6px!important}}
 @media(max-width:600px){.live{min-height:660px}.desk{position:relative}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
