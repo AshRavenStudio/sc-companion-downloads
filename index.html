@@ -177,7 +177,7 @@ fetch('https://api.github.com/repos/AshRavenStudio/sc-companion-downloads/releas
   const file = release.assets.find((a) => /^SC-Companion-Setup-.*\.exe$/.test(a.name)), $ = (id) => document.getElementById(id)
   if (!file) return
   $('get').href = file.browser_download_url
-  $('which').textContent = `Version ${release.tag_name.replace(/^v/, '')}, ${Math.round(file.size / 1e6)} MB, ${new Date(release.published_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}`
+  $('which').textContent = `Version ${release.tag_name.replace(/^v/i, '')}, ${Math.round(file.size / 1e6)} MB, ${new Date(release.published_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}`
   if (/^sha256:/.test(file.digest ?? '')) $('hash').textContent = file.digest.slice(7).toUpperCase()
   if (release.body?.trim()) { $('news').textContent = release.body.trim(); $('news').hidden = $('newsHead').hidden = false }
 }).catch(() => {})
