@@ -1,0 +1,44 @@
+/* The lettering of the looks. All under the SIL Open Font License: see fonts/LICENSES.txt */
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/alegreya-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/alegreya-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/alegreya-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'B612'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/b612-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'B612'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/b612-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/barlow-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/chakra-petch-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/chakra-petch-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/chakra-petch-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/grenze-gotisch-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Grenze'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/grenze-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Grenze'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/grenze-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Grenze'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/grenze-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/kanit-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/kanit-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/kanit-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: italic; font-weight: 500; font-display: swap; src: url('fonts/kanit-latin-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: italic; font-weight: 600; font-display: swap; src: url('fonts/kanit-latin-600-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: italic; font-weight: 700; font-display: swap; src: url('fonts/kanit-latin-700-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Kodchasan'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/kodchasan-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kodchasan'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/kodchasan-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kodchasan'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/kodchasan-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kodchasan'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/kodchasan-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/marcellus-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/michroma-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Philosopher'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/philosopher-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/saira-condensed-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/saira-condensed-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/saira-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/saira-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Stencil One'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/saira-stencil-one-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; font-display: swap; src: url('fonts/figtree-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/fraunces-latin-opsz-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/jost-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lexend'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/lexend-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Quicksand'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('fonts/quicksand-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('fonts/shantell-sans-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: Archivo; src: url('../fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }

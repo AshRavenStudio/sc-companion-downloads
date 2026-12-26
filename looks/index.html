@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC Companion: looks and live moments</title>
+<meta name="description" content="Play with the looks of SC Companion: sixteen styles, light or dark, following a sample flight from boarding to landing.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="live.css">
+<style>.desk #more{flex-wrap:wrap}.desk #more span{white-space:normal}.desk .row a{flex:none;color:var(--ink);font-weight:600;padding:10px 6px}</style>
+</head>
+<body>
+<main class="live" id="live" aria-label="The Live screen">
+  <div class="ground" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <img class="planet" id="from" src="ArcCorp.webp" alt="">
+  <img class="planet" id="to" src="Crusader.webp" alt="">
+  <canvas id="ship" role="img" aria-label="Your ship"></canvas>
+  <div class="shelf" aria-hidden="true"></div>
+  <div id="door" aria-hidden="true"></div>
+  <header>
+    <svg id="mark" viewBox="0 0 40 40" aria-hidden="true"></svg>
+    <p><strong id="who"></strong><span id="where"></span></p>
+    <p class="right"><span>In the verse <b id="verse"></b></span><span><b>1,284,500</b> aUEC</span><span class="ear">Listening</span></p>
+  </header>
+  <section class="say" aria-live="off"><h1 id="say">Welcome aboard</h1><p id="sub"></p></section>
+  <section class="main" id="main" aria-label="What matters now"></section>
+  <section class="state" id="state" aria-label="How the ship is"></section>
+  <section class="line" id="line" aria-label="The way there"></section>
+  <nav class="keys" id="keys" aria-label="Ship controls"></nav>
+  <section class="clock" id="clock" aria-label="Clock"></section>
+</main>
+<aside class="desk" aria-label="Try the design">
+  <div class="row" id="looks" role="group" aria-label="Look"></div>
+  <div class="row" id="moments" role="group" aria-label="Moment"></div>
+  <div class="row" id="more" role="group" aria-label="View">
+    <button id="tone">Dark</button><button id="shape">Wide monitor shape</button><button id="play">Pause</button><button id="full">Full screen</button>
+    <a href="../">Get SC Companion</a>
+    <span>A demo with a sample flight. Unofficial fan project, not endorsed by Cloud Imperium Games or Roberts Space Industries.</span>
+  </div>
+</aside>
+<script src="stage.js"></script>
+<script src="more.js"></script>
+<script src="more2.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
