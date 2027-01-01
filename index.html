@@ -101,14 +101,18 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
     <div><dt>“What contracts do I have?”</dt><dd>It lists them, with the next step of each.</dd></div>
     <div><dt>“Can I shoot here?”</dt><dd>It knows an armistice zone from open space.</dd></div>
     <div><dt>“What did we do last time?”</dt><dd>It remembers your flights and talks, and picks up where you left off.</dd></div>
+    <div><dt>“What’s wrong with my ship?”</dt><dd>It tells you about the hull, the shields and every warning light.</dd></div>
+    <div><dt>“Mark my ship.”</dt><dd>It remembers the spot, and guides you back when you’re lost.</dd></div>
+    <div><dt>“Nearest clinic.”</dt><dd>It finds one. Say “take me there”, and it sets the course.</dd></div>
     <div><dt>“Rally at Bloom.”</dt><dd>It tells your whole org where to meet.</dd></div>
   </dl>
 </div></div>
 
 <section id="does"><div class="in show">
-  <article><div><h2>Cockpit screens for your second monitor</h2><p>Up to four screens for shields, weapons, power, flight, navigation, mining, cargo and more. Tap the buttons, or pop a screen out into a window of its own and put it anywhere. The game keeps the controls while you do.</p></div><img loading="lazy" src="img/screens.webp" width="1600" height="1091" alt="Four cockpit screens showing navigation, the ship’s systems and flight."></article>
+  <article><div><h2>Cockpit screens for your second monitor</h2><p>Up to four screens for shields, weapons, power, flight, navigation, mining, cargo and more. Tap the buttons, or let them fill a monitor of their own, upright or wide. The game keeps the controls while you do.</p></div><img loading="lazy" src="img/screens.webp" width="1600" height="1091" alt="Four cockpit screens showing navigation, the ship’s systems and flight."></article>
   <article><div><h2>A layout for what you’re doing</h2><p>Combat, mining, hauling, salvage, medical or standard: one tap, or “enter combat mode”, puts up the readings and buttons for it. Move, hide or swap any of them, and each activity remembers how you like it.</p></div><img loading="lazy" src="img/mining.webp" width="1600" height="900" alt="The live screen in mining mode, with the mining laser and scanner first among the buttons."></article>
-  <article><div><h2>Your org, together</h2><p>Call a rally and see who is there, who is on the way and who needs a ride. Ask for a medic, a tow or fuel. Plan ops and sign up for a role. Your org’s leader runs its server, and sends you an invite link to paste into the Org page.</p></div><img loading="lazy" src="img/rally.webp" width="1600" height="1091" alt="The Org screen: a map of Pyro with a rally point at Tuesday Station, and a list of members with their answers."></article>
+  <article><div><h2>Find your way back</h2><p>Mark your ship, a cave or a home, and it shows you the way back on a compass, over the game if you like. See what each place has, such as fuel, repairs or a clinic. Or lay out a rally run across a moon and race it against the clock.</p></div><img loading="lazy" src="img/map.webp" width="1600" height="788" alt="The Map page: Crusader and its moons, a list of markers and runs, and what there is at Daymar."></article>
+  <article><div><h2>Your org, together</h2><p>Call a rally and see who is there, who is on the way and who needs a ride. Ask for a medic, a tow or fuel, and warn each other of danger. Share places and race each other’s times. Plan ops and sign up for a role. Your org’s leader runs its server, and sends you an invite link to paste into the Org page.</p></div><img loading="lazy" src="img/rally.webp" width="1600" height="1091" alt="The Org screen: a map of Pyro with a rally point at Tuesday Station, and a list of members with their answers."></article>
   <article><div><h2>A journal that keeps itself</h2><p>Your contracts and their steps, what you finished this session, refinery orders that are ready, and every blueprint your game logs show. There is also a mining helper, a haul log, trade routes, prices and lore.</p></div><img loading="lazy" src="img/journal.webp" width="1600" height="1091" alt="The Contracts page: open contracts, a timeline of the session and a list of blueprints."></article>
 </div></section>
 
@@ -146,11 +150,11 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
   <div><h2>What stays on your PC</h2><ul>
     <li><strong>Everything the game tells it.</strong> It is shown, then thrown away. Only a short diary of your flights, your blueprint list and your haul log are saved, on your PC.</li>
     <li><strong>The telemetry passphrase.</strong> It is read from the game’s settings, and used only to connect to the game on your PC.</li>
-    <li><strong>Your voice.</strong> It is understood on your PC. The sound is never recorded or sent.</li>
+    <li><strong>Your voice.</strong> It is understood on your PC. The app never records it or sends it online. If you set up the button for ChatGPT or Claude, they hear you while you hold it.</li>
     <li><strong>Your conversations.</strong> The AI runs on your PC too, and you don’t need an account. It keeps them as text on your PC so it can remember you. You can read them, delete them or turn that off.</li>
   </ul></div>
   <div class="out"><h2>What goes online</h2><ul>
-    <li><strong>What you tell your org,</strong> if you join one: your name, status, calls, answers and sign-ups. Nothing from the game is included.</li>
+    <li><strong>What you tell your org,</strong> if you join one: your name, status, calls, answers and sign-ups, and the places, runs and times you choose to share. It never sees where you are or how you fly.</li>
     <li><strong>Lookups.</strong> Prices come from UEX, and lore and news from the Star Citizen wiki and the game’s own site. When you ask it something else, it sends the words of your question to the Star Citizen wiki and Wikipedia. For the weather it sends the name of the place to Open-Meteo or the US National Weather Service.</li>
     <li><strong>Downloads.</strong> Voices, AutoHotkey and new versions come from GitHub, and AI models from Ollama.</li>
   </ul></div>
@@ -161,6 +165,7 @@ footer { padding-block: 40px; color: #acafc9; font-size: 15px } footer .in { dis
   <details><summary>Is it allowed?</summary><p>It uses the telemetry Star Citizen offers to apps on your own PC, reads the game’s log and settings files, and presses keys only when you ask. It doesn’t change the game or read its memory. It isn’t endorsed by Cloud Imperium Games, and the rules can change.</p></details>
   <details><summary>Will it slow my game down?</summary><p>It runs beside the game, and speech uses the processor at low priority. The AI conversation is the heavy part. It is optional, and you can keep it off the graphics card.</p></details>
   <details><summary>Can I use it on a tablet?</summary><p>Yes, any tablet with a web browser on your home network. In the app, open <strong>Display</strong>, then <strong>Use a tablet</strong>, and scan the code or type the address. Nothing is installed on the tablet, and touching it leaves the game in control.</p></details>
+  <details><summary>Can I talk to ChatGPT or Claude while I play?</summary><p>Yes, in their own Windows apps. SC Companion can give them a button, so they hear you only while you hold it. It uses VB-CABLE, a virtual microphone by <a href="https://www.vb-cable.com">VB-Audio (www.vb-cable.com)</a>. That is donationware: free to use, and you can pay them what you like. The app shows you how to set it up. It works with ChatGPT; we haven’t tried it with Claude yet.</p></details>
   <details><summary>Is there a Linux version?</summary><p>Not yet. Key presses rely on a Windows program, so that part needs replacing first.</p></details>
   <details><summary>Do I need to be in The Tuesday Compact?</summary><p>No. Everything but the Org tab works on your own. For that tab you need an invite from an org that runs a server for it. If you’d like to join us, <a href="https://ashravenstudio.github.io/tuesday-compact/#join">you’re welcome</a>.</p></details>
   <details><summary>How do I remove it?</summary><p>Uninstall it from Windows Settings like any other app. Your settings stay in %APPDATA%\sc-companion. Delete that folder too if you want everything gone.</p></details>
